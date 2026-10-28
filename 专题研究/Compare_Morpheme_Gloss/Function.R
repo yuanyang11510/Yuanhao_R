@@ -5,15 +5,7 @@ Compare_Morpheme_Gloss <- function (txt) {
 
   # 构造一个内部函数，在"="和"-"前面添加一个空格" "
   AddSpace <- function (vec) {
-    vec_add_space <- vec %>% 
-      str_replace_all(
-        "=|-",
-        ~ for (i in c("=","-")) {
-          if (.x == i) {
-            return(str_c(" ",.x))
-          }
-        }
-      )
+    vec_add_space <- vec %>% str_replace_all("=|-"," \\0")
     return(vec_add_space)
   }
 

@@ -1,4 +1,4 @@
-## ----setup,include=FALSE------------------------------------------------------
+## ----set,include=FALSE--------------------------------------------------------
 # 以下全局设置的代码块选项参数都取默认值，只是为了演示如何设置全局默认值。
 opts_chunk$set(
     echo = TRUE,
@@ -50,7 +50,6 @@ cat("\\textbf{Hello}\n")
 
 
 ## ----plot-example,fig.show = "asis",fig.width=6,fig.height=4------------------
-getwd()
 plot(1:10)
 
 

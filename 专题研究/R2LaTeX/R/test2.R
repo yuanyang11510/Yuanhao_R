@@ -37,7 +37,6 @@ rep("a",3)
 print("\textbf{Hello}")
 cat("\\textbf{Hello}\n")
 
-getwd()
 plot(1:10)
 
 data("mtcars",envir = environment())

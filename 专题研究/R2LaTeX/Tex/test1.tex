@@ -338,12 +338,6 @@
 \begin{knitrout}
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
 \begin{alltt}
-\hlkwd{getwd}\hldef{()}
-\end{alltt}
-\begin{verbatim}
-## [1] "C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX/Rnw"
-\end{verbatim}
-\begin{alltt}
 \hlkwd{plot}\hldef{(}\hlnum{1}\hlopt{:}\hlnum{10}\hldef{)}
 \end{alltt}
 \end{kframe}
@@ -816,10 +810,10 @@ Datsun 710&$22.8$&$4$&$108$&$ 93$&$3.85$&$2.320$\tabularnewline
 
 \stepcounter{Counter}
 \counters
-用knit\_child()函数将子文档嵌入主文档中，嵌入的方式有两种：
+用knit\_child()函数将.Rnw子文档嵌入.Rnw主文档中，嵌入的方式有两种：
 通过代码块中的child选项<<child = ``...''>>嵌入。
 
-子文件路径：\textit{``./Child/test\_child1.Rnw''}
+子文档路径：\textit{``./Child/test\_child1.Rnw''}
 
 \begin{table}[htbp]
 
@@ -843,7 +837,7 @@ Datsun 710 & 22.8 & 4 & 108 & 93 & 3.85 & 2.320\\
 \counters
 通过在代码块中使用cat(knit\_child(``...''))命令嵌入。
 
-子文件路径：\textit{``./Child/test\_child2.Rnw''}
+子文档路径：\textit{``./Child/test\_child2.Rnw''}
 
 \begin{table}[htbp]
 
@@ -862,14 +856,22 @@ Datsun 710 & 22.8 & 4 & 108 & 93 & 3.85 & 2.320\\
 
 
 
-% （1）两种方式输入的相对路径都是以.Rnw文件所在路径为基准。
-% （2）第二种方式中，knit_child()函数会将代码块的工作路径切换到output.dir参数指定的路径，默认值为.R文件中getwd()函数返回的路径，需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
+%# （1）两种方式输入的.Rnw子文档的相对路径都是以.Rnw主文档所在路径为基准。
+%# （2）第二种方式中，knit_child()函数会将代码块的工作路径切换到output.dir参数指定的路径，默认值为.R文件中getwd()函数返回的路径，如果.Rnw主文档和子文档没有存放在这一路径下（比如此处存放在这一路径的下一层Rnw文件夹下），需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
     % Warning messages:
     % 1: In in_dir(input_dir(), expr) :
     %   You changed the working directory to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX (probably via setwd()). It will be restored to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX/Rnw. See the Note section in ?knitr::knit
-%# 结论：如果要在.Rnw父文档中嵌入.Rnw子文档，通过代码块的child选项嵌入的方式更加方便。
+% （3）第二种方式中，knit_child()函数会产生消息：
+    % processing file: ./Rnw/./Child/test_child2.Rnw
+% 可以通过设置代码块选项message = FALSE来关闭该消息。
+% knitr包会输出进度信息:
+    % 1/2 2/2 [unnamed-chunk-31]
+% 可以通过设置全局选项opts_knit$set(progress = FALSE)来关闭该进度信息。
+%# 结论：如果要在.Rnw父文件中嵌入.Rnw子文件，通过代码块的child选项嵌入的方式更加方便。
 
 \newpage
+
+
 
 
 \end{document}

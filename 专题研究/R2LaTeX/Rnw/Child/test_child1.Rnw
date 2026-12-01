@@ -1,4 +1,4 @@
-子文件路径：\textit{``./Child/test\_child1.Rnw''}
+子文档路径：\textit{``./Child/test\_child1.Rnw''}
 
 <<echo = FALSE,results = "asis">>=
 kbl(

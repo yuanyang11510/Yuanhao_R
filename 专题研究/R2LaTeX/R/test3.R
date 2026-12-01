@@ -148,7 +148,7 @@
 #' 设置include = FALSE，这段代码会执行，但是代码本身（echo参数控制）、结果（results参数控制）、消息（message参数控制）、警告（warning参数控制）、图形（fig.show参数控制）等都不会被写入.pdf文件。所以它通常用于初始化，只是为后续代码准备运行环境（比如加载包、设置变量）。\\
 #' 为了便于识别代码块的功能，代码块也可以命名。\\
 #' 可以给每个代码块单独指定参数，也可以在开头设置全局默认值，局部代码块的选项需要与默认值不同时，可以单独覆盖。
-## ----setup,include=FALSE------------------------------------------------------
+## ----set,include=FALSE--------------------------------------------------------
 # 以下全局设置的代码块选项参数都取默认值，只是为了演示如何设置全局默认值。
 opts_chunk$set(
     echo = TRUE,
@@ -248,7 +248,6 @@ cat("\\textbf{Hello}\n")
 #' \counter
 #' 生成图片的代码块，设置fig.width=6、fig.height=4，表示图片宽度为6英寸，高度为4英寸。\\
 ## ----plot-example,fig.show = "asis",fig.width=6,fig.height=4------------------
-getwd()
 plot(1:10)
 
 #' 
@@ -605,11 +604,11 @@ latex(
 #' 
 #' \stepcounter{Counter}
 #' \counters
-#' 用knit\_child()函数将子文档嵌入主文档中，嵌入的方式有两种：
+#' 用knit\_child()函数将.Rnw子文档嵌入.Rnw主文档中，嵌入的方式有两种：
 #' 通过代码块中的child选项<<child = ``...''>>嵌入。
 ## ----echo = FALSE,results = "asis",child = "./Child/test_child1.Rnw"----------
 
-#' 子文件路径：\textit{``./Child/test\_child1.Rnw''}
+#' 子文档路径：\textit{``./Child/test\_child1.Rnw''}
 #' 
 ## ----echo = FALSE,results = "asis"--------------------------------------------
 kbl(
@@ -634,14 +633,22 @@ cat(knit_child("./Child/test_child2.Rnw"))
 setwd(old_wd)
 
 #' 
-#' % （1）两种方式输入的相对路径都是以.Rnw文件所在路径为基准。
-#' % （2）第二种方式中，knit_child()函数会将代码块的工作路径切换到output.dir参数指定的路径，默认值为.R文件中getwd()函数返回的路径，需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
+#' %# （1）两种方式输入的.Rnw子文档的相对路径都是以.Rnw主文档所在路径为基准。
+#' %# （2）第二种方式中，knit_child()函数会将代码块的工作路径切换到output.dir参数指定的路径，默认值为.R文件中getwd()函数返回的路径，如果.Rnw主文档和子文档没有存放在这一路径下（比如此处存放在这一路径的下一层Rnw文件夹下），需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
 #'     % Warning messages:
 #'     % 1: In in_dir(input_dir(), expr) :
 #'     %   You changed the working directory to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX (probably via setwd()). It will be restored to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX/Rnw. See the Note section in ?knitr::knit
-#' %# 结论：如果要在.Rnw父文档中嵌入.Rnw子文档，通过代码块的child选项嵌入的方式更加方便。
+#' % （3）第二种方式中，knit_child()函数会产生消息：
+#'     % processing file: ./Rnw/./Child/test_child2.Rnw
+#' % 可以通过设置代码块选项message = FALSE来关闭该消息。
+#' % knitr包会输出进度信息:
+#'     % 1/2 2/2 [unnamed-chunk-31]
+#' % 可以通过设置全局选项opts_knit$set(progress = FALSE)来关闭该进度信息。
+#' %# 结论：如果要在.Rnw父文件中嵌入.Rnw子文件，通过代码块的child选项嵌入的方式更加方便。
 #' 
 #' \newpage
+#' 
+#' 
 #' 
 #' 
 #' \end{document}

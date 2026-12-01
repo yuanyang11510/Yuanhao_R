@@ -170,7 +170,7 @@ x <- 1:10
 \newpage
 
 \counters
-后面的代码块就可以使用先前这个代码块中创建的变量。
+后面的代码块就可以使用先前这个代码块中创建的变量。\\
 <<>>=
 mean(x)
 @
@@ -248,6 +248,7 @@ cat("\\textbf{Hello}\n")
 \counter
 生成图片的代码块，设置fig.width=6、fig.height=4，表示图片宽度为6英寸，高度为4英寸。\\
 <<plot-example,fig.show = "asis",fig.width=6,fig.height=4>>=
+getwd()
 plot(1:10)
 @
 
@@ -256,18 +257,18 @@ plot(1:10)
     % "hold"：暂存图形输出，将结果集中到代码块末尾。
     % "hide"：隐藏图形输出，但代码仍执行。
     % "animate"：将图形输出作为动画帧。
-% （2）后续在.R文件中运行knit()、knit2pdf()、rnw2pdf()等函数时，生成的图片会以.pdf的格式被存放在当前工作目录下的figure文件夹中，此处由于设置了代码块名称为plot-example，因此图片文件名为plot-example-1.pdf，如果没有设置代码块名称，图片文件名为unnamed-chunk-6-1.pdf，即根据代码块的次序命名。生成的.tex文件中会包含\includegraphics[]{}命令，必选参数中的路径会从figure文件夹开始。
-% （3.1）运行knit2pdf()函数会将工作目录切换到输出的.tex文件所在的文件夹（Tex）中，一旦.tex文件所在文件夹和figure文件夹不在同一级，就会导致LaTeX无法在其中找到figure文件夹中的图片，从而导致报错。解决方法是在导言区添加\graphicsphath{{../}}，使得LaTeX在Tex文件夹中找不到图片时，可以回到上一级目录中寻找figure文件夹，从而找到图片。
-% （3.2）但这种做法只是临时性的补救措施，假设knit2pdf()函数的输出路径变成"./Tex1/Tex2/test.tex"，导言区的搜索路径就要相应改成\graphicspath{{../../}}}。
-% （4）运行rnw2pdf()函数时，工作目录不会切换到输出的.tex文件所在的文件夹中，因此即使不添加\graphicspath{{../}}，也可以正常编译。
+%# （2）后续在.R文件中运行knit()、knit2pdf()、rnw2pdf()等函数时，生成的图片会以.pdf的格式被存放在.R文件中getwd()函数返回的工作路径下（.Rnw文件的代码块中的getwd()会返回.Rnw文件所在的路径）的figure文件夹中，此处由于设置了代码块名称为plot-example，因此图片文件名为plot-example-1.pdf，如果没有设置代码块名称，图片文件名为unnamed-chunk-6-1.pdf，即根据代码块的次序命名。生成的.tex文件中会包含\includegraphics[]{}命令，必选参数中的路径会从figure文件夹开始。
+%# （3.1）运行knit2pdf()函数会将工作路径切换到输出的.tex文件所在的文件夹（Tex）中，一旦.tex文件所在文件夹和figure文件夹不在同一级，就会导致LaTeX无法在其中找到figure文件夹中的图片，从而导致报错。解决方法是在导言区添加\graphicsphath{{../}}，使得LaTeX在Tex文件夹中找不到图片时，可以回到上一路径中寻找figure文件夹，从而找到图片。
+%# （3.2）但这种做法只是临时性的补救措施，假设knit2pdf()函数的输出路径变成"./Tex1/Tex1_1/test.tex"，导言区的搜索路径就要相应改成\graphicspath{{../../}}}。
+%# （4）运行rnw2pdf()函数时，工作路径不会切换到输出的.tex文件所在的文件夹中，而是保持在.R文件中getwd()函数返回的工作路径中，因此即使不添加\graphicspath{{../}}，也可以正常编译。
 
 \newpage
 
 \counters
 载入表格数据。
 <<>>=
-data("mtcars")
-df <-mtcars[1:3, 1:6]
+data("mtcars",envir = environment())
+df <- mtcars[1:3, 1:6]
 df1 <- read_xlsx("../Xlsx/test.xlsx",sheet = 1)
 df2 <- read_xlsx("../Xlsx/test.xlsx",sheet = 2)
 @
@@ -291,7 +292,9 @@ print(
     ),
     caption.placement = "top",
     table.placement = "htbp",
-    booktabs = T
+    booktabs = T,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable:df1
 cat("\n（1）xtable：df1\n")
@@ -300,7 +303,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable：df2
 cat("\n（2）xtable：df2\n")
@@ -309,7 +314,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 
 # LaTeX代码
@@ -330,7 +337,9 @@ print(
     ),
     caption.placement = "top",
     table.placement = "htbp",
-    booktabs = T
+    booktabs = T,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable：df1
 print(
@@ -338,7 +347,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable：df2
 print(
@@ -346,7 +357,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 @
 
@@ -563,7 +576,8 @@ stargazer(
     summary = F, # 默认值为TRUE，输出统计描述表，设置为FALSE时，输出数据框的内容
     title = "Example with \\texttt{stargazer}",
     label = "tab:stargazer", # label参数默认值为""，且无法关闭
-    table.placement = "htbp"
+    table.placement = "htbp",
+    header = F # 默认值为TRUE，设置为FALSE时，输出的LaTeX代码中不会包含在LaTeX代码开头输出的注释和时间戳，注释和时间戳无法分开控制
 )
 
 # Hmisc：df
@@ -588,5 +602,33 @@ latex(
 %# 结论：如果要将R中的数据框转换为LaTeX代码，xtable、knitr、kableExtra包是首选，stargazer、Hmisc包不推荐使用，绝大多数情况下，使用knitr/kableExtra包即可，xtable包可以弥补一些knitr/kableExtra包无法实现的功能，比如前文kable()、kbl()函数的常用参数中用"!"标出的部分。
 
 \newpage
+
+\stepcounter{Counter}
+\counters
+用knit\_child()函数将子文档嵌入主文档中，嵌入的方式有两种：
+通过代码块中的child选项<<child = ``...''>>嵌入。
+<<echo = FALSE,results = "asis",child = "./Child/test_child1.Rnw">>=
+@
+
+\newpage
+
+\counters
+通过在代码块中使用cat(knit\_child(``...''))命令嵌入。
+<<echo = FALSE,results = "asis",message = FALSE>>=
+opts_knit$set(progress = FALSE)
+old_wd <- getwd()
+cat(knit_child("./Child/test_child2.Rnw"))
+setwd(old_wd)
+@
+
+% （1）两种方式输入的相对路径都是以.Rnw文件所在路径为基准。
+% （2）第二种方式中，knit_child()函数会将代码块的工作路径切换到output.dir参数指定的路径，默认值为.R文件中getwd()函数返回的路径，需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
+    % Warning messages:
+    % 1: In in_dir(input_dir(), expr) :
+    %   You changed the working directory to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX (probably via setwd()). It will be restored to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX/Rnw. See the Note section in ?knitr::knit
+%# 结论：如果要在.Rnw父文档中嵌入.Rnw子文档，通过代码块的child选项嵌入的方式更加方便。
+
+\newpage
+
 
 \end{document}

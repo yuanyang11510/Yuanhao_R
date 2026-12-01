@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[scheme = plain]{ctex}
+\usepackage[margin=1em,paperheight=8cm,paperwidth=12cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+\graphicspath{{../}}
+
+\usepackage[colorlinks=true,linkcolor=blue,anchorcolor=blue,citecolor=blue,urlcolor=red]{hyperref}
+\usepackage[style=langsci-unified]{biblatex}
+\addbibresource{../../../Yuanhao_References/AllDoc.bib} % 注意，在使用tinytex包的latexmk()函数对.tex进行编译时，参考文献的相对路径应该以R当前的工作路径为准，而不是以knit()函数生成的.tex文件的路径为准，因此如果未来R的工作路径发生变化，此处参考文献的相对路径也要相应进行修改
+
+\begin{document}
+
+\textcite{Aikio2007EtymologicalNativizationLoanwords}
+
+\printbibliography
+
+\end{document}
+
+
+
+

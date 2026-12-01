@@ -1,0 +1,12 @@
+子文件路径：\textit{``./Child/test\_child2.Rnw''}
+
+<<echo = FALSE,results = "asis">>=
+kbl(
+    df,
+    format = "latex",
+    caption = "Example with \\texttt{kableExtra} in the child2 document",
+    label = NA,
+    position = "htbp",
+    booktabs = T
+)
+@

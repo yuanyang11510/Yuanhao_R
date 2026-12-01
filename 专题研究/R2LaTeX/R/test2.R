@@ -37,10 +37,11 @@ rep("a",3)
 print("\textbf{Hello}")
 cat("\\textbf{Hello}\n")
 
+getwd()
 plot(1:10)
 
-data("mtcars")
-df <-mtcars[1:3, 1:6]
+data("mtcars",envir = environment())
+df <- mtcars[1:3, 1:6]
 df1 <- read_xlsx("../Xlsx/test.xlsx",sheet = 1)
 df2 <- read_xlsx("../Xlsx/test.xlsx",sheet = 2)
 
@@ -58,7 +59,9 @@ print(
     ),
     caption.placement = "top",
     table.placement = "htbp",
-    booktabs = T
+    booktabs = T,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable:df1
 cat("\n（1）xtable：df1\n")
@@ -67,7 +70,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable：df2
 cat("\n（2）xtable：df2\n")
@@ -76,7 +81,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 
 # LaTeX代码
@@ -93,7 +100,9 @@ print(
     ),
     caption.placement = "top",
     table.placement = "htbp",
-    booktabs = T
+    booktabs = T,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable：df1
 print(
@@ -101,7 +110,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 # xtable：df2
 print(
@@ -109,7 +120,9 @@ print(
     caption.placement = "top",
     table.placement = "htbp",
     booktabs = T,
-    include.rownames = FALSE
+    include.rownames = FALSE,
+    comment = FALSE,
+    timestamp = NULL
 )
 
 # R代码
@@ -165,7 +178,8 @@ stargazer(
     summary = F, # 默认值为TRUE，输出统计描述表，设置为FALSE时，输出数据框的内容
     title = "Example with \\texttt{stargazer}",
     label = "tab:stargazer", # label参数默认值为""，且无法关闭
-    table.placement = "htbp"
+    table.placement = "htbp",
+    header = F # 默认值为TRUE，设置为FALSE时，输出的LaTeX代码中不会包含在LaTeX代码开头输出的注释和时间戳，注释和时间戳无法分开控制
 )
 
 # Hmisc：df
@@ -178,3 +192,18 @@ latex(
     where = "htbp",
     booktabs = T
 )
+
+
+kbl(
+    df,
+    format = "latex",
+    caption = "Example with \\texttt{kableExtra} in the child1 document",
+    label = NA,
+    position = "htbp",
+    booktabs = T
+)
+
+opts_knit$set(progress = FALSE)
+old_wd <- getwd()
+cat(knit_child("./Child/test_child2.Rnw"))
+setwd(old_wd)

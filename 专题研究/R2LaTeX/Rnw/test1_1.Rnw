@@ -7,7 +7,12 @@
 \usepackage{array} % collapse_rows()命令会在tabular环境的对齐参数中输出">{}"内容，这需要加载array宏包
 \usepackage{multirow} % collapse_rows()命令可能会输出"multirow"命令，这需要加载multirow宏包
 
-\graphicspath{{../}} % 见下文plot-example代码块的说明
+\graphicspath{{../}} % 见下文plot-example代码块的注释
+
+\usepackage[colorlinks=true,linkcolor=blue,anchorcolor=blue,citecolor=blue,urlcolor=red]{hyperref}
+\usepackage[style=langsci-unified]{biblatex}
+\addbibresource{../../../Yuanhao_References/AllDoc.bib}
+%# 关于\addbibresource{}命令的相对路径设置，见文件"test1_2.Rnw"中该命令的注释
 
 % 自定义计数器
 \newcounter{Counter}
@@ -149,7 +154,7 @@
 为了便于识别代码块的功能，代码块也可以命名。\\
 可以给每个代码块单独指定参数，也可以在开头设置全局默认值，局部代码块的选项需要与默认值不同时，可以单独覆盖。
 <<set,include=FALSE>>=
-# 以下全局设置的代码块选项参数都取默认值，只是为了演示如何设置全局默认值。
+# 以下opts_chunk全局设置的代码块选项参数都取默认值，只是为了演示如何设置全局默认值。
 opts_chunk$set(
     echo = TRUE,
     message = TRUE,
@@ -260,6 +265,7 @@ plot(1:10)
 %# （3.1）运行knit2pdf()函数会将工作路径切换到输出的.tex文件所在的文件夹（Tex）中（cf. test2.Rnw文件中关于.bib文件的LaTeX代码路径的注释），一旦.tex文件所在文件夹和figure文件夹不在同一级，就会导致LaTeX无法在其中找到figure文件夹中的图片，从而导致报错。解决方法是在导言区添加\graphicsphath{{../}}，使得LaTeX在Tex文件夹中找不到图片时，可以回到上一路径中寻找figure文件夹，从而找到图片。
 %# （3.2）但这种做法只是临时性的补救措施，假设knit2pdf()函数的输出路径变成"./Tex1/Tex1_1/test.tex"，导言区的搜索路径就要相应改成\graphicspath{{../../}}}。
 %# （4）运行rnw2pdf()函数时，工作路径不会切换到输出的.tex文件所在的文件夹中，而是保持在.R文件中getwd()函数返回的工作路径中，因此即使不添加\graphicspath{{../}}，也可以正常编译。
+%# （5）参考文献的\addbibresource{}命令的相对路径的设置和图片的\graphicspath{}命令的相对路径的设置逻辑不同，见文件"test1_2.Rnw"中\addbibresource{}命令的注释。
 
 \newpage
 
@@ -614,7 +620,6 @@ latex(
 \counters
 通过在代码块中使用cat(knit\_child(``...''))命令嵌入。
 <<echo = FALSE,results = "asis",message = FALSE>>=
-opts_knit$set(progress = FALSE)
 old_wd <- getwd()
 cat(knit_child("./Child/test_child2.Rnw"))
 setwd(old_wd)
@@ -630,12 +635,13 @@ setwd(old_wd)
 % 可以通过设置代码块选项message = FALSE来关闭该消息。
 % knitr包会输出进度信息:
     % 1/2 2/2 [unnamed-chunk-31]
-% 可以通过设置全局选项opts_knit$set(progress = FALSE)来关闭该进度信息。
+% 可以通过设置全局选项opts_knit$set(progress = FALSE)来关闭该进度信息（见文件"R2LaTeX.R"）。
 %# 结论：如果要在.Rnw父文件中嵌入.Rnw子文件，通过代码块的child选项嵌入的方式更加方便。
 
 \newpage
 
+\textcite{Aikio2007EtymologicalNativizationLoanwords}
 
-
+\printbibliography
 
 \end{document}

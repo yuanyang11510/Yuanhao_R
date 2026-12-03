@@ -1,5 +1,5 @@
 ## ----set,include=FALSE--------------------------------------------------------
-# 以下全局设置的代码块选项参数都取默认值，只是为了演示如何设置全局默认值。
+# 以下opts_chunk全局设置的代码块选项参数都取默认值，只是为了演示如何设置全局默认值。
 opts_chunk$set(
     echo = TRUE,
     message = TRUE,
@@ -233,7 +233,6 @@ kbl(
 
 
 ## ----echo = FALSE,results = "asis",message = FALSE----------------------------
-opts_knit$set(progress = FALSE)
 old_wd <- getwd()
 cat(knit_child("./Child/test_child2.Rnw"))
 setwd(old_wd)

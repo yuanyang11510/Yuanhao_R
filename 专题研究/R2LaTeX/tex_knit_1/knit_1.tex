@@ -62,7 +62,7 @@
 \usepackage[colorlinks=true,linkcolor=blue,anchorcolor=blue,citecolor=blue,urlcolor=red]{hyperref}
 \usepackage[style=langsci-unified]{biblatex}
 \addbibresource{../../../Yuanhao_References/AllDoc.bib}
-%# 关于\addbibresource{}命令的相对路径设置，见文件"test1_2.Rnw"中该命令的注释
+%* 关于\addbibresource{}命令的相对路径设置，见文件"test2.Rnw"中该命令的注释
 
 % 自定义计数器
 \newcounter{Counter}
@@ -354,11 +354,11 @@
     % "hold"：暂存图形输出，将结果集中到代码块末尾。
     % "hide"：隐藏图形输出，但代码仍执行。
     % "animate"：将图形输出作为动画帧。
-%# （2）后续在.R文件中运行knit()、knit2pdf()、rnw2pdf()等函数时，生成的图片会以.pdf的格式被存放在.R文件中getwd()函数返回的工作路径下（.Rnw文件的代码块中的getwd()会返回.Rnw文件所在的路径）的figure文件夹中，此处由于设置了代码块名称为plot-example，因此图片文件名为plot-example-1.pdf，如果没有设置代码块名称，图片文件名为unnamed-chunk-6-1.pdf，即根据代码块的次序命名。生成的.tex文件中会包含\includegraphics[]{}命令，必选参数中的路径会从figure文件夹开始。
-%# （3.1）运行knit2pdf()函数会将工作路径切换到输出的.tex文件所在的文件夹（Tex）中（cf. test2.Rnw文件中关于.bib文件的LaTeX代码路径的注释），一旦.tex文件所在文件夹和figure文件夹不在同一级，就会导致LaTeX无法在其中找到figure文件夹中的图片，从而导致报错。解决方法是在导言区添加\graphicsphath{{../}}，使得LaTeX在Tex文件夹中找不到图片时，可以回到上一路径中寻找figure文件夹，从而找到图片。
-%# （3.2）但这种做法只是临时性的补救措施，假设knit2pdf()函数的输出路径变成"./Tex1/Tex1_1/test.tex"，导言区的搜索路径就要相应改成\graphicspath{{../../}}}。
-%# （4）运行rnw2pdf()函数时，工作路径不会切换到输出的.tex文件所在的文件夹中，而是保持在.R文件中getwd()函数返回的工作路径中，因此即使不添加\graphicspath{{../}}，也可以正常编译。
-%# （5）参考文献的\addbibresource{}命令的相对路径的设置和图片的\graphicspath{}命令的相对路径的设置逻辑不同，见文件"test1_2.Rnw"中\addbibresource{}命令的注释。
+%* （2）在.R文件中运行knit()、knit2pdf()、rnw2pdf()等函数时，生成的图片会以.pdf的格式被存放在.R文件当前的工作路径下的figure文件夹中（.Rnw文件的代码块中的getwd()则会返回.Rnw文件所在的路径），此处由于设置了代码块名称为plot-example，因此图片文件名为plot-example-1.pdf，如果没有设置代码块名称，图片文件名为unnamed-chunk-6-1.pdf，其中的“6”是代码块的次序，计算的方式暂时还没有弄清楚，“1”是同一个代码块中生成的图片的次序。生成的.tex文件中会包含\includegraphics[]{}命令，必选参数中的路径会从figure文件夹开始。
+%* （3.1）运行knit2pdf()函数会将编译时的工作路径切换到输出的.tex文件所在路径下，一旦.tex文件和figure文件夹不在同一级，就会导致LaTeX无法在其中找到figure文件夹中的图片，从而导致报错。解决方法是在导言区添加\graphicsphath{{../}}，使得LaTeX在.tex文件所在路径下找不到图片时，可以回到上一层路径下寻找figure文件夹，从而找到图片。
+%* （3.2）但这种做法只是临时性的补救措施，假设knit2pdf()函数的输出路径变成"./Tex1/Tex1_1/test.tex"，导言区的搜索路径就要相应改成\graphicspath{{../../}}}。
+%* （4）运行rnw2pdf()函数和latexmk()函数时，工作路径不会切换到输出的.tex文件所在路径下，而是保持在当前的工作路径下，因此即使不添加\graphicspath{{../}}，也可以正常编译。
+%* （5）\addbibresource{}命令中参考文献.bib文件的相对路径和\graphicspath{}命令中图片的相对路径的设置逻辑不同，见文件"test2.Rnw"中\addbibresource{}命令的注释。
 
 \newpage
 
@@ -862,18 +862,18 @@ Datsun 710 & 22.8 & 4 & 108 & 93 & 3.85 & 2.320\\
 
 
 
-%# （1）两种方式输入的.Rnw子文档的相对路径都是以.Rnw主文档所在路径为基准。
-%# （2）第二种方式中，knit_child()函数会将代码块的工作路径切换到output.dir参数指定的路径，默认值为.R文件中getwd()函数返回的路径，如果.Rnw主文档和子文档没有存放在这一路径下（比如此处存放在这一路径的下一层Rnw文件夹下），需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
-    % Warning messages:
-    % 1: In in_dir(input_dir(), expr) :
-    %   You changed the working directory to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX (probably via setwd()). It will be restored to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX/Rnw. See the Note section in ?knitr::knit
-% （3）第二种方式中，knit_child()函数会产生消息：
+%* （1）两种方式输入的.Rnw子文档的相对路径都是以.Rnw主文档所在路径为基准。
+%* （2）第二种方式中，knit_child()函数会将代码块的工作路径从.Rnw主文档所在路径切换到opts_knit参数选项中的output.dir参数指定的路径，默认值为.R文件当前的工作路径，如果.Rnw主文档和子文档没有.R文件当前的工作路径下（比如此处存放在这一路径的下一层Rnw文件夹下），需要提前将原来的工作路径存储起来，在执行knit_child()函数后再将工作路径切换回原来的工作路径，否则使用knit()、knit2pdf()、rnw2pdf()等函数生成.tex文件时会产生警告：
+    %* Warning messages:
+    %* 1: In in_dir(input_dir(), expr) :
+    %*   You changed the working directory to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX (probably via setwd()). It will be restored to C:/Users/11510/OneDrive/（▲）Yuanhao_github/（▲）Yuanhao_R/专题研究/R2LaTeX/Rnw. See the Note section in ?knitr::knit
+% （3.1）第二种方式中，knit_child()函数会产生消息：
     % processing file: ./Rnw/./Child/test_child2.Rnw
 % 可以通过设置代码块选项message = FALSE来关闭该消息。
-% knitr包会输出进度信息:
+% （3.2）第二种方式中，knitr包会输出进度信息:
     % 1/2 2/2 [unnamed-chunk-31]
 % 可以通过设置全局选项opts_knit$set(progress = FALSE)来关闭该进度信息（见文件"R2LaTeX.R"）。
-%# 结论：如果要在.Rnw父文件中嵌入.Rnw子文件，通过代码块的child选项嵌入的方式更加方便。
+%# （4）结论：如果要在.Rnw主文档中嵌入.Rnw子文档，通过代码块的child选项嵌入的方式更加方便。
 
 \newpage
 

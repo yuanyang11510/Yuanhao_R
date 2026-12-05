@@ -49,6 +49,8 @@
 \newenvironment{knitrout}{}{} % an empty environment to be redefined in TeX
 
 \usepackage{alltt}
+
+% 目前用knitr包的命令生成的.tex文件中，导言区自动加入的宏包只有graphicx和xcolor，其他宏包需要手动加载
 \usepackage[scheme = plain]{ctex}
 \usepackage[margin=1em,paperheight=8cm,paperwidth=12cm]{geometry}
 \usepackage{booktabs}
@@ -59,8 +61,9 @@
 
 \usepackage[colorlinks=true,linkcolor=blue,anchorcolor=blue,citecolor=blue,urlcolor=red]{hyperref}
 \usepackage[style=langsci-unified]{biblatex}
-\addbibresource{../../../Yuanhao_References/AllDoc.bib}
-%# 关于\addbibresource{}命令的相对路径设置，见文件"test1_2.Rnw"中该命令的注释
+\addbibresource{../../../../Yuanhao_References/AllDoc.bib}
+%* 运行knitr包的rnw2pdf()函数和tinytex包的latexmk()函数时，工作路径保持不变，而运行knit2pdf()函数时，函数会将编译时的工作路径切换到生成的.tex文件所在的路径下，因此要注意\addbibresource{}命令中参考文献文件的相对路径设置，根据.R文件中使用的编译函数的不同，相对路径的层级可能有所区别。
+%* \addbibresource{}命令中参考文献.bib文件的相对路径和\graphicspath{}命令中图片的相对路径的设置逻辑不同，见文件"test1.Rnw"中plot-example代码块的注释。
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
 \begin{document}
 
@@ -69,7 +72,4 @@
 \printbibliography
 
 \end{document}
-
-
-
 

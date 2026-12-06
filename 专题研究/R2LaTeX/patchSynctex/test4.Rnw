@@ -1,0 +1,30 @@
+\documentclass{article}
+
+% 目前用knitr包的命令生成的.tex文件中，导言区自动加入的宏包只有graphicx和xcolor，其他宏包需要手动加载
+\usepackage[scheme = plain]{ctex}
+\usepackage[margin=1em,paperheight=8cm,paperwidth=12cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+\graphicspath{{../}}
+
+\usepackage[colorlinks=true,linkcolor=blue,anchorcolor=blue,citecolor=blue,urlcolor=red]{hyperref}
+\usepackage[style=langsci-unified]{biblatex}
+\addbibresource{../../../Yuanhao_References/AllDoc.bib}
+
+\begin{document}
+
+第一页
+
+\newpage
+
+第二页
+
+\newpage
+
+\textcite{Aikio2007EtymologicalNativizationLoanwords}
+
+\printbibliography
+
+\end{document}

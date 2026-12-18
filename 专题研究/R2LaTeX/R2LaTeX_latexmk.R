@@ -36,7 +36,7 @@ latexmk(
     pdf_file = "./pdf_latexmk/latexmk.pdf" # .pdf文件的输出路径，输出路径中扩展名需要设置为.pdf
     #* 如果设置了tinytex.output_dir参数而没有设置pdf_file参数，.pdf文件将会输出到tinytex.output_dir参数设置的路径下。
     #* 如果两者都没有设置，.pdf文件将会输出到intput参数指定的.tex文件所在路径下。
-    #* 如果两者设置了不同的路径，.pdf文件将会优先输出到pdf_file参数设置的路径下。
+    #* 如果两者设置了不同的路径，.pdf文件会输出到tinytex.output_dir参数设置的路径下，同时产生假报错："Error: LaTeX failed to compile"。
 )
 
 # 以下三条命令等同于latexmk(file = ***,engine = ***,emulation = TRUE)

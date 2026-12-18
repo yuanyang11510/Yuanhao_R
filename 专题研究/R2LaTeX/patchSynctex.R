@@ -27,13 +27,13 @@ options(
 
 ## knitr包
 knit(
-    "./patchSynctex/test4.Rnw",
-    "./patchSynctex/test4.tex" # 路径设置二：将.tex文件输出到test4.Rnw文件所在路径下，并且不重命名.tex文件
+    input = "./patchSynctex/test4.Rnw",
+    output = "./patchSynctex/test4.tex" # 路径设置二：将.tex文件输出到test4.Rnw文件所在路径下，并且不重命名.tex文件
 )
 
 ## tinytex包
 latexmk(
-    "./patchSynctex/test4.tex",
+    file = "./patchSynctex/test4.tex",
     pdf_file = "./patchSynctex/test4.pdf", # 路径设置三：将.pdf文件输出到test4.Rnw文件所在路径下，并且不重命名.pdf文件
 )
 

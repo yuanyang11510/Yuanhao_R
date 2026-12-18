@@ -512,7 +512,7 @@ kbl(
     % !caption.placement ; kable()、kbl()函数没有相当于print.xtable()方法的caption.placement参数，kable()、kbl()函数默认将caption放置在表格上方，print.xtable()方法默认将caption放置在表格下方
     % !caption.width ; kable()、kbl()函数没有相当于print.xtable()方法的caption.width参数
     % !latex.environments ; kable()、kbl()函数没有相当于print.xtable()方法的latex.environments参数
-    %# centering ; 默认值为FALSE，当设置为TRUE时，相当于print.xtable()方法中设置latex.environments = "center"相同
+    %# centering ; 默认值TRUE，相当于print.xtable()方法中设置latex.environments = "center"
     % tabular ; 相当于print.xtable()方法的tabular.environment参数
     %# longtable ; 默认值为FALSE，当设置为TRUE时，相当于print.xtable()方法中设置tabular.environment = "longtable"（同时显式设置floating = FALSE），也可以通过设置tabular = "longtable"来实现。如果同时设置longtable = TRUE和table.env = "table"，前者优先，后者不会发挥作用，不会生成table浮动环境
     % ===============================================================================
